@@ -3,9 +3,11 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 layout: null
 ---
+{#- Poza mapą: panel, 404, pusty Groomer oraz wpisy FAQ i galerii bez własnej treści -#}
+{%- set pomin = ["/admin/", "/404.html", "/groomer/"] -%}
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    {% for page in collections.all %}{% if page.url %}
+    {% for page in collections.all %}{% if page.url and page.url not in pomin and '/src/faq/' not in page.inputPath and '/src/galeria/' not in page.inputPath %}
         <url>
             <loc>https://www.psotelgracja.pl{{ page.url | url }}</loc>
             <lastmod>{{ page.date.toISOString() }}</lastmod>
