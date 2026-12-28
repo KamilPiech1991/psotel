@@ -11,7 +11,7 @@ $menu: 1060px;
 
 html { scroll-padding-top: 116px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 
 .hm-header, .hm-hero, .hm-godziny, .hm-sec, .hm-opinie, .hm-footer {
     font-size: 18px; font-weight: 500; line-height: 1.6; color: $granat;

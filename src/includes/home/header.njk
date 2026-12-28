@@ -1,16 +1,16 @@
-{# Nagłówek strony głównej i podstron z nowyWyglad: true. Pozostałe używają <header class="site-header"> z header.njk. #}
+{# Nagłówek całej strony #}
 <header class="hm-header" id="start">
    <div class="hm-wrap hm-header-in">
       <a class="hm-logo" href="/" aria-label="Psotel Gracja, strona główna"><img src="/assets/img/logo/gracja-logo.png" alt="Hotel dla psów Piaseczno, Psotel Gracja" width="98" height="99"></a>
       <nav class="hm-nav" id="hm-menu" aria-label="Menu główne">
          <ul>
-            <li><a href="/o-hotelu/">O hotelu</a></li>
-            <li><a href="/regulamin/">Regulamin</a></li>
+            <li><a href="/o-hotelu/"{% if page.url == '/o-hotelu/' %} aria-current="page"{% endif %}>O hotelu</a></li>
+            <li><a href="/regulamin/"{% if page.url == '/regulamin/' %} aria-current="page"{% endif %}>Regulamin</a></li>
             <li><a href="/cennik/"{% if page.url == '/cennik/' %} aria-current="page"{% endif %}>Cennik</a></li>
-            <li><a href="/galeria/">Galeria</a></li>
+            <li><a href="/galeria/"{% if page.url == '/galeria/' %} aria-current="page"{% endif %}>Galeria</a></li>
             <li><a href="https://www.studio-gracja.pl/" target="_blank" rel="noopener">Groomer</a></li>
-            <li><a href="/ciekawostki/">Ciekawostki</a></li>
-            <li><a href="/kontakt/">Kontakt</a></li>
+            <li><a href="/ciekawostki/"{% if page.url == '/ciekawostki/' %} aria-current="page"{% endif %}>Ciekawostki</a></li>
+            <li><a href="/kontakt/"{% if page.url == '/kontakt/' %} aria-current="page"{% endif %}>Kontakt</a></li>
          </ul>
          <div class="hm-nav-kontakt">
             <a class="hm-nav-tel" href="tel:+48502194180">+48 502 194 180</a>
