@@ -37,7 +37,7 @@
    <link rel="stylesheet" type="text/css"
       href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/css/bootstrap-grid.min.css">
    <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}" />
-   {%- if page.url == '/' %}
+   {%- if page.url == '/' or nowyWyglad %}
    <link rel="stylesheet" href="{{ '/assets/css/home.css' | url }}" />
    {%- endif %}
    <!-- Opengraph -->
@@ -157,7 +157,7 @@
    <script>
       fadeInPage();
    </script>
-   {% if page.url == '/' %}{% include 'home/header.njk' %}{% else %}
+   {% if page.url == '/' or nowyWyglad %}{% include 'home/header.njk' %}{% else %}
    <header class="site-header">
       <div class="container">
          <div class="row align-items-center">
@@ -301,7 +301,7 @@
 
    {% include 'rezerwacja.njk' %}
 
-   {% if page.url != '/' %}
+   {% if page.url != '/' and not nowyWyglad %}
    <div class="fixed-button">
       <a href="tel:+48502194180" title="Zadzwoń">
          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
