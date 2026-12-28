@@ -227,10 +227,10 @@
     }
 
     // --- zdarzenia ---
-    function open() {
+    function open(sciezka) {
         if (dlg.open) return;
         document.documentElement.classList.add('rez-open');
-        dlg.showModal(); go(s.view);
+        dlg.showModal(); go(sciezka && s.view === 'choose' ? sciezka : s.view);
     }
     dlg.addEventListener('close', function () {
         document.documentElement.classList.remove('rez-open');
@@ -238,9 +238,10 @@
         if (s.view === 'policy') s.view = policyBack;
     });
     document.addEventListener('click', function (e) {
-        if (!e.target.closest('[data-rezerwacja]')) return;
+        var otw = e.target.closest('[data-rezerwacja]');
+        if (!otw) return;
         e.preventDefault(); e.stopPropagation(); // przed animacją przejścia między stronami z header.njk
-        open();
+        open(otw.dataset.rezerwacja); // data-rezerwacja="first" lub "stay" otwiera od razu właściwą ścieżkę
     }, true);
     dlg.addEventListener('click', function (e) {
         var b = e.target.closest('button');

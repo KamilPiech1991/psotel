@@ -1,5 +1,5 @@
 ---
-title: Jak wybrac najlepszy hotel dla psa?
+title: Jak wybrać najlepszy hotel dla psa?
 description: W tym artykule przedstawimy kilka kluczowych czynników, na które warto zwrócić uwagę podczas wyboru hotelu dla psa, abyś mógł podjąć dobrą decyzję i mieć pewność, że twój pupilek będzie w dobrych rękach.
 postThumb: /blog/img/wybor-hotelu.png
 ---

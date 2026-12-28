@@ -1,5 +1,6 @@
 </main>
 
+{% if page.url == '/' %}{% include 'home/footer.njk' %}{% else %}
 <footer class="site-footer pt-medium pb-large">
     <div class="container">
         <div class="newsletter-wrap pb-medium">
@@ -153,10 +154,14 @@
         </div>
     </div>
 </footer>
+{% endif %}
 
 
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/rezerwacja.js" defer></script>
+{%- if page.url == '/' %}
+<script src="/assets/js/home.js" defer></script>
+{%- endif %}
  
 <script>
    if (document.querySelector('.glide')) {
