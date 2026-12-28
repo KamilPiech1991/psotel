@@ -230,7 +230,7 @@
     function open(sciezka) {
         if (dlg.open) return;
         document.documentElement.classList.add('rez-open');
-        dlg.showModal(); go(sciezka && s.view === 'choose' ? sciezka : s.view);
+        dlg.showModal(); go(sciezka || s.view);
     }
     dlg.addEventListener('close', function () {
         document.documentElement.classList.remove('rez-open');

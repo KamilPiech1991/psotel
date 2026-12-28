@@ -1,4 +1,4 @@
-{# Nagłówek strony głównej. Podstrony nadal używają <header class="site-header"> z header.njk. #}
+{# Nagłówek strony głównej i podstron z nowyWyglad: true. Pozostałe używają <header class="site-header"> z header.njk. #}
 <header class="hm-header" id="start">
    <div class="hm-wrap hm-header-in">
       <a class="hm-logo" href="/" aria-label="Psotel Gracja, strona główna"><img src="/assets/img/logo/gracja-logo.png" alt="Hotel dla psów Piaseczno, Psotel Gracja" width="98" height="99"></a>
@@ -6,7 +6,7 @@
          <ul>
             <li><a href="/o-hotelu/">O hotelu</a></li>
             <li><a href="/regulamin/">Regulamin</a></li>
-            <li><a href="/cennik/">Cennik</a></li>
+            <li><a href="/cennik/"{% if page.url == '/cennik/' %} aria-current="page"{% endif %}>Cennik</a></li>
             <li><a href="/galeria/">Galeria</a></li>
             <li><a href="https://www.studio-gracja.pl/" target="_blank" rel="noopener">Groomer</a></li>
             <li><a href="/ciekawostki/">Ciekawostki</a></li>
