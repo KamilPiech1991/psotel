@@ -1,0 +1,338 @@
+// Okno „Zarezerwuj pobyt” (includes/rezerwacja.njk)
+
+button.pt-button { font-family: inherit; font-size: 16px; }
+
+html.rez-open { overflow: hidden; }
+
+.rez {
+    --rez-line: #D6E8F7;
+    --rez-field: #F7FBFF;
+    --rez-ground: #F2F8FF;
+    --rez-link: #1F6FA8;
+    --rez-muted: #3D5A70;
+    --rez-bad: #B3261E;
+
+    width: min(980px, calc(100vw - 48px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 32px;
+    background: #fff;
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+    box-shadow: 0 30px 80px rgba(0, 25, 45, .35);
+
+    &::backdrop { background: rgba(0, 45, 76, .5); }
+
+    [hidden] { display: none !important; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    p, h2, h3, dl, dd, ul { margin: 0; padding: 0; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+    a:focus-visible, button:focus-visible, .rez-policy:focus-visible, input:focus-visible,
+    label:has(> input:focus-visible) > span { outline: 3px solid var(--color-accent-1); outline-offset: 2px; }
+}
+
+.rez-box { position: relative; padding: 40px 48px; }
+
+.rez-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #EAF3FA;
+}
+
+.rez-head { display: flex; align-items: center; gap: 16px; padding-right: 56px; }
+
+.rez-back {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--rez-line);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 700 !important;
+}
+
+.rez-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rez-link); }
+.rez-title { font-size: 32px; font-weight: 700; line-height: 1.15; outline: none; }
+.rez-title--big { margin-top: 8px !important; font-size: 40px; }
+.rez-lead { margin-top: 8px !important; font-size: 18px; }
+.rez-text { font-size: 16px; }
+.rez-sub { font-size: 20px; font-weight: 700; }
+.rez-label, .rez-field > label, .rez-field > legend { padding: 0; font-size: 15px; font-weight: 700; }
+.rez-req { color: var(--rez-bad); }
+.rez-opt { font-weight: 500; color: var(--rez-muted); }
+.rez-hint, .rez-field small { font-size: 14px; color: var(--rez-muted); }
+.rez-small { font-size: 13px; color: var(--rez-muted); }
+
+// wybór ścieżki
+.rez-choice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+
+    button {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        min-height: 260px;
+        padding: 32px;
+        text-align: left;
+        border: 2px solid var(--rez-line);
+        border-radius: 28px;
+        background: #fff;
+        transition: transform .2s, box-shadow .2s, border-color .2s;
+
+        &:first-child { background: var(--rez-ground); }
+        &:hover { transform: translateY(-2px); border-color: var(--color-accent-1); box-shadow: 0 14px 30px rgba(0, 45, 76, .12); }
+    }
+
+    b { font-size: 25px; font-weight: 700; line-height: 1.2; }
+    strong { margin-top: auto; color: var(--rez-link); }
+}
+
+.rez-choice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: #DDEFFF;
+}
+
+.rez-choice-icon--on { background: var(--color-accent-1); color: #fff; }
+.rez-call { margin-top: 28px !important; a { font-weight: 700; color: var(--rez-link); text-decoration: underline; } }
+
+// układ
+.rez-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 28px; }
+.rez-cols--cal-right { grid-template-columns: minmax(0, 1fr) 400px; }
+.rez-cols--cal-left { grid-template-columns: 400px minmax(0, 1fr); }
+.rez-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.rez-col > .rez-label { margin-bottom: -8px; }
+.rez-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+// pola
+.rez-field { display: flex; flex-direction: column; gap: 8px; }
+fieldset.rez-field { display: block; > legend { margin-bottom: 8px; } }
+
+.rez .rez-input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 18px;
+    border: 2px solid var(--rez-line);
+    border-radius: 16px;
+    background-color: var(--rez-field);
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: none;
+    outline: none;
+
+    &:focus { border-color: var(--color-accent-1); box-shadow: 0 0 0 3px rgba(46, 146, 215, .25); }
+    &.is-bad { border-color: var(--rez-bad); }
+    &::placeholder { color: #5F7688; font-weight: 500; opacity: 1; }
+}
+
+.rez textarea.rez-input { height: auto; min-height: 96px; padding: 14px 18px; font-size: 16px; font-weight: 500; line-height: 1.45; resize: vertical; }
+
+.rez-sizes, .rez-slots {
+    display: grid;
+    gap: 10px;
+
+    label { position: relative; display: block; cursor: pointer; }
+    input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+
+    span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 44px;
+        border: 2px solid var(--rez-line);
+        border-radius: 14px;
+        background: var(--rez-field);
+        font-weight: 700;
+        text-align: center;
+    }
+
+    label:hover span { border-color: var(--color-accent-1); }
+    input { display: block; }
+    input:checked + span { border-color: var(--color-accent-3); background: var(--color-accent-3); color: #fff; }
+}
+
+.rez-sizes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    span { min-height: 72px; padding: 10px 6px; }
+    b { font-size: 17px; font-weight: 700; }
+    small { font-size: 13px; font-weight: 500; line-height: 1.3; color: inherit; }
+}
+
+.rez-slots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.rez-slots--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rez-picked { margin-top: auto !important; padding: 14px 18px !important; border-radius: 16px; background: var(--rez-ground); font-weight: 700; }
+
+// kalendarz
+.rez-cal { padding: 18px; border: 2px solid var(--rez-line); border-radius: 24px; background: var(--rez-field); }
+
+.rez-cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+
+    button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; font-size: 22px; line-height: 1; }
+    button:disabled { opacity: .35; }
+}
+
+.rez-cal-week, .rez-cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.rez-cal-week { margin-bottom: 4px; font-size: 13px; font-weight: 700; text-align: center; color: var(--rez-muted); }
+
+.rez-cal-days button {
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 700;
+
+    &:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--color-accent-1); }
+    &:disabled { color: #9AABB8; }
+    &.is-inside { background: #D3EAFB; }
+    &.is-edge { background: var(--color-accent-3); color: #fff; }
+}
+
+.rez-range { margin-top: -8px !important; font-size: 15px; font-weight: 600; }
+
+// koszt
+.rez-cost { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 2px solid var(--rez-line); border-radius: 24px; background: var(--rez-ground); }
+.rez-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-weight: 600; b { font-size: 44px; font-weight: 700; line-height: 1; } }
+
+.rez-lines {
+    display: grid;
+    gap: 6px;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+
+    li { display: flex; justify-content: space-between; gap: 12px; }
+    span:last-child { flex: none; font-weight: 700; }
+}
+
+.rez-extras { padding-top: 6px; border-top: 2px solid #DDEBF7; font-size: 14px; }
+.rez-twomode { padding-left: 32px; }
+
+// zgody
+.rez .rez-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+
+    input { display: block; position: static; flex: none; opacity: 1; width: 22px; height: 22px; margin: 0; accent-color: var(--color-accent-3); }
+}
+
+.rez-consents { margin-top: 24px; padding-top: 14px; border-top: 2px solid #EEF4FA; font-size: 15px; }
+.rez-policy-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.rez-textlink { min-height: 44px; padding: 0 6px; border: 0; background: none; font-weight: 700 !important; color: var(--rez-link) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+// stopka i przycisk
+.rez-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; }
+form[data-view="stay"] .rez-foot, form[data-view="first"] .rez-foot { padding-top: 24px; border-top: 2px solid #EEF4FA; }
+.rez-foot--end { justify-content: flex-end; }
+.rez-msg { font-size: 15px; color: var(--rez-muted); &.is-ok { color: #1C7A4A; } &.is-bad { font-weight: 700; color: var(--rez-bad); } }
+
+.rez-cta {
+    flex: none;
+    min-width: 200px;
+    min-height: 56px;
+    padding: 0 36px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8FD3FF, #CDEBFF);
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    transition: transform .15s, box-shadow .2s;
+
+    &:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(46, 146, 215, .35); }
+    &:disabled { background: #E8EEF3; color: #5F7282; }
+}
+
+// potwierdzenie
+.rez-done { display: flex; flex-direction: column; align-items: center; padding: 16px 0 0; text-align: center; .rez-title { margin-top: 14px; } .rez-lead { max-width: 620px; } }
+.rez-badge { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: #DDEFFF; color: var(--color-accent-1); }
+
+.rez-summary {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 10px 14px;
+    width: 100%;
+    max-width: 640px;
+    margin: 28px 0 !important;
+    padding: 24px 28px !important;
+    border-radius: 24px;
+    background: var(--rez-ground);
+    text-align: left;
+
+    dt { font-weight: 500; }
+    dd { font-weight: 700; overflow-wrap: anywhere; }
+}
+
+.rez-policy { max-height: 55vh; margin-top: 24px; padding: 24px 28px; overflow-y: auto; border-radius: 24px; background: var(--rez-ground); h2 { font-size: 18px; font-weight: 700; } p + h2 { margin-top: 16px; } a { text-decoration: underline; } }
+
+@media (max-width: 900px) {
+    .rez-cols, .rez-cols--cal-left, .rez-cols--cal-right { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+// telefon: cały ekran, jedna kolumna
+@media (max-width: 767px) {
+    .rez { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+    .rez-box { padding: 20px 20px 32px; }
+    .rez-close { right: 16px; }
+    [data-view="choose"] { padding-top: 28px; }
+    .rez-head { flex-direction: column; align-items: flex-start; padding-right: 0; }
+    .rez-title { font-size: 28px; line-height: 1.2; }
+    .rez-title--big { font-size: 32px; }
+    .rez-choice { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; button { min-height: 0; padding: 22px; } b { font-size: 22px; } }
+    .rez-choice-icon { width: 48px; height: 48px; border-radius: 16px; }
+    .rez-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rez-slots--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rez-cal { padding: 12px; }
+    .rez-foot { flex-direction: column; align-items: stretch; gap: 14px; }
+    .rez-done { padding-top: 56px; }
+    .rez-summary { grid-template-columns: 116px minmax(0, 1fr); padding: 20px !important; }
+    .rez-policy { max-height: none; padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rez-choice button, .rez-cta { transition: none; }
+}
