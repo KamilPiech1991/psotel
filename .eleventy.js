@@ -17,7 +17,8 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addCollection("faq", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("src/faq/**/*.md");
+    return collectionApi.getFilteredByGlob("src/faq/**/*.md")
+      .sort((a, b) => (a.data.kolejnosc || 99) - (b.data.kolejnosc || 99));
   });
 
   // Gallery

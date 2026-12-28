@@ -1,0 +1,17 @@
+{% set wyroznione = ['/blog/jak-przygotowac-sie-do-wizyty-w-hotelu-dla-psow/', '/blog/co-zrobic-gdy-pies-ma-problemy-z-adaptacja-w-hotelu/', '/blog/czy-hotel-dla-psow-to-dobre-rozwiazanie-na-dluzszy-urlop/'] %}
+<section class="hm-sec" id="ciekawostki">
+   <div class="hm-wrap hm-ciekawostki">
+      <h2>Ciekawostki</h2>
+      <div class="hm-artykuly">
+         <a class="hm-art hm-art--duzy" href="{{ wyroznione[0] }}"><img src="/assets/img/home/art1.webp" alt="" width="626" height="417" loading="lazy"><h3>Jak przygotować się do wizyty w&nbsp;hotelu dla psów</h3><p>Odpowiednie przygotowanie jest ważne zarówno dla psa, jak i&nbsp;dla właściciela.</p></a>
+         <a class="hm-art" href="{{ wyroznione[1] }}"><img src="/assets/img/home/art2.webp" alt="" width="700" height="466" loading="lazy"><h3>Co zrobić, gdy pies ma problemy z&nbsp;adaptacją w&nbsp;hotelu?</h3></a>
+         <a class="hm-art" href="{{ wyroznione[2] }}"><img src="/assets/img/home/art4.webp" alt="" width="800" height="533" loading="lazy"><h3>Czy hotel dla psów to dobre rozwiązanie na dłuższy urlop?</h3></a>
+      </div>
+      <ul class="hm-lista">
+         {%- for post in collections.posts %}{% if post.url not in wyroznione %}
+         <li><a href="{{ post.url }}">{{ post.data.title }}<svg class="hm-ik" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+         {%- endif %}{% endfor %}
+      </ul>
+      <a class="hm-btn hm-btn--jasny" href="/ciekawostki/"><svg class="hm-ik" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Wszystkie ciekawostki</a>
+   </div>
+</section>

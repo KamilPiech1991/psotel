@@ -41,10 +41,10 @@ function lazyLoad() {
 
 let scrollpos = window.scrollY
 const header = document.querySelector(".site-header")
-const header_height = header.offsetHeight
+const header_height = header ? header.offsetHeight : 0
 
-const add_class_on_scroll = () => header.classList.add("shrink")
-const remove_class_on_scroll = () => header.classList.remove("shrink")
+const add_class_on_scroll = () => header && header.classList.add("shrink")
+const remove_class_on_scroll = () => header && header.classList.remove("shrink")
 
 window.addEventListener('scroll', function() { 
   scrollpos = window.scrollY
@@ -52,7 +52,6 @@ window.addEventListener('scroll', function() {
   if (scrollpos >= header_height) { add_class_on_scroll() }
   else { remove_class_on_scroll() }
 
-  console.log(scrollpos)
 });
 
 // Mobile nav
@@ -60,7 +59,7 @@ window.addEventListener('scroll', function() {
     const triggerNav = document.querySelector('.burger');
     const nav = document.querySelector('.main-nav');
 
-    triggerNav.addEventListener('click', () => {
+    if (triggerNav && nav) triggerNav.addEventListener('click', () => {
         triggerNav.classList.toggle('active');
         nav.classList.toggle('active');
     });

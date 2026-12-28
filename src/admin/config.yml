@@ -30,6 +30,10 @@ collections:
     create: true
     fields:
       - {label: "Pytanie", name: "title", widget: "string"}
+      - { label: "Temat", name: "temat", widget: "select", options: ["Cena i rezerwacja", "Przed przyjazdem", "W hotelu", "Zdrowie i karma"] }
+      - { label: "Kolejność", name: "kolejnosc", widget: "number", value_type: "int", default: 99 }
+      - { label: "Otwarte od razu", name: "otwarte", widget: "boolean", default: false, required: false }
+      - { label: "Osobna podstrona", name: "permalink", widget: "hidden", default: false }
       - { label: "Odpowiedź", name: "answear", widget: "text" }
 
   # Galeria
