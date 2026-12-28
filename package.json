@@ -28,5 +28,8 @@
   "browserslist": [
     "> 0.25%",
     "not IE 11"
-  ]
+  ],
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
 }
