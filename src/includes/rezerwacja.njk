@@ -1,0 +1,318 @@
+{#
+  Okno „Zarezerwuj pobyt”. Logika: assets/js/rezerwacja.js, style: components/rezerwacja.scss.
+  Zgłoszenia trafiają do Netlify Forms przez dwa ukryte formularze na dole pliku:
+  nazwy pól muszą się zgadzać z tymi w rezerwacja.js.
+  Otwieranie z dowolnego miejsca: <button data-rezerwacja>.
+#}
+<dialog class="rez" id="rezerwacja" aria-label="Zarezerwuj pobyt">
+   <div class="rez-box">
+      <button type="button" class="rez-close" data-close aria-label="Zamknij formularz"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+      <section data-view="choose">
+         <p class="rez-eyebrow">Rezerwacja pobytu</p>
+         <h2 class="rez-title rez-title--big" tabindex="-1">Zarezerwuj pobyt</h2>
+         <p class="rez-lead">Czy Twój psiak był już u nas? Od tego zależy, o co zapytamy w formularzu.</p>
+         <div class="rez-choice">
+            <button type="button" data-go="stay">
+               <span class="rez-choice-icon rez-choice-icon--on" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 17l7 7L26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+               <b>Kolejny pobyt w Psotelu</b>
+               <span>Znamy już Twojego psiaka. Podaj imię, wielkość i termin, a resztę mamy w notatkach.</span>
+               <strong>Wybieram kolejny pobyt →</strong>
+            </button>
+            <button type="button" data-go="first">
+               <span class="rez-choice-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+               <b>Pierwszy pobyt w Psotelu</b>
+               <span>Poznajmy się. Opisz psiaka i wybierz termin wizyty zapoznawczej w hotelu.</span>
+               <strong>Wybieram pierwszy pobyt →</strong>
+            </button>
+         </div>
+         <p class="rez-call">Wolisz porozmawiać? <a href="tel:+48502194180">Zadzwoń: 502 194 180</a></p>
+      </section>
+
+      <form data-view="stay" novalidate hidden>
+      <div class="rez-head">
+         <button type="button" class="rez-back" data-go="choose">← Zmień</button>
+         <div>
+            <p class="rez-eyebrow">Kolejny pobyt w Psotelu</p>
+            <h2 class="rez-title" tabindex="-1">Kiedy przyjeżdża Twój psiak?</h2>
+         </div>
+      </div>
+
+         <div class="rez-cols rez-cols--cal-right">
+         <div class="rez-col">
+            <div class="rez-field">
+               <label for="rez-name">Imię psiaka <span class="rez-req" aria-hidden="true">*</span></label>
+               <input class="rez-input" id="rez-name" type="text" data-bind="name" autocomplete="off" maxlength="60" placeholder="np. Figaro">
+            </div>
+            <fieldset class="rez-field">
+               <legend>Wielkość psa <span class="rez-req" aria-hidden="true">*</span></legend>
+               <div class="rez-sizes">
+                  <label><input type="radio" name="rez-size-1" value="maly" data-bind="size"><span><b>Mały</b><small>york, chihuahua, toy</small></span></label>
+                  <label><input type="radio" name="rez-size-1" value="sredni" data-bind="size"><span><b>Średni</b><small>beagle, buldog francuski</small></span></label>
+                  <label><input type="radio" name="rez-size-1" value="duzy" data-bind="size"><span><b>Duży</b><small>labrador, dog niemiecki</small></span></label>
+               </div>
+            </fieldset>
+            <div class="rez-two">
+            <div class="rez-field">
+               <label for="rez-tin">Godzina przyjazdu <span class="rez-req" aria-hidden="true">*</span></label>
+               <select class="rez-input" id="rez-tin" data-bind="tin"><option value="">Wybierz</option><option>8:30</option><option>9:00</option><option>9:30</option><option>10:00</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select>
+            </div>
+            <div class="rez-field">
+               <label for="rez-tout">Godzina odjazdu <span class="rez-req" aria-hidden="true">*</span></label>
+               <select class="rez-input" id="rez-tout" data-bind="tout"><option value="">Wybierz</option><option>8:30</option><option>9:00</option><option>9:30</option><option>10:00</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select>
+            </div>
+            </div>
+            <p class="rez-hint">Przyjmujemy i wydajemy psy codziennie: 8:30–10:00, 14:00–16:00 i 19:00–20:30.</p>
+         </div>
+         <div class="rez-col">
+            <p class="rez-label">Termin pobytu <span class="rez-req" aria-hidden="true">*</span></p>
+            <div class="rez-cal" data-cal="stay">
+               <div class="rez-cal-nav">
+                  <button type="button" data-month="-1" aria-label="Poprzedni miesiąc">‹</button>
+                  <span class="rez-cal-label" aria-live="polite"></span>
+                  <button type="button" data-month="1" aria-label="Następny miesiąc">›</button>
+               </div>
+               <div class="rez-cal-week" aria-hidden="true"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span></div>
+               <div class="rez-cal-days"></div>
+            </div>
+            <p class="rez-range" data-out="range" aria-live="polite"></p>
+         </div>
+         </div>
+         <div class="rez-foot">
+            <p class="rez-msg" aria-live="polite"></p>
+            <button type="submit" class="rez-cta" disabled>Dalej</button>
+         </div>
+      </form>
+
+      <form data-view="owner" novalidate hidden>
+      <div class="rez-head">
+         <button type="button" class="rez-back" data-go="stay">← Wstecz</button>
+         <div>
+            <p class="rez-eyebrow">Kolejny pobyt · <span data-out="staysum"></span></p>
+            <h2 class="rez-title" tabindex="-1">Dane właściciela</h2>
+         </div>
+      </div>
+
+         <div class="rez-cols rez-cols--cal-right">
+         <div class="rez-col">
+            <div class="rez-field">
+               <label for="rez-phone">Telefon <span class="rez-req" aria-hidden="true">*</span></label>
+               <input class="rez-input" id="rez-phone" type="tel" data-bind="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200" required><small>Na ten numer damy znać, czy pobyt został zatwierdzony.</small>
+            </div>
+            <div class="rez-field">
+               <label for="rez-owner">Imię i nazwisko <span class="rez-opt">(opcjonalnie)</span></label>
+               <input class="rez-input" id="rez-owner" type="text" data-bind="owner" autocomplete="name" maxlength="100">
+            </div>
+            <div class="rez-field">
+               <label for="rez-mail">E-mail <span class="rez-opt">(opcjonalnie)</span></label>
+               <input class="rez-input" id="rez-mail" type="email" data-bind="mail" autocomplete="email" maxlength="120">
+            </div>
+            <div class="rez-field">
+               <label for="rez-note">Uwagi dla opiekunów <span class="rez-opt">(opcjonalnie)</span></label>
+               <textarea class="rez-input" id="rez-note" rows="3" maxlength="1500" data-bind="note" placeholder="Leki, karma, zmiany od ostatniego pobytu"></textarea>
+            </div>
+         </div>
+         <aside class="rez-cost" aria-label="Orientacyjny koszt pobytu">
+            <p class="rez-label">Orientacyjny koszt pobytu</p>
+            <p class="rez-total" aria-live="polite"><b data-out="total"></b> <span>za <span data-out="doby"></span></span></p>
+            <ul class="rez-lines" data-out="lines"></ul>
+            <div class="rez-extras">
+               <label class="rez-check"><input type="checkbox" data-bind="care"><span>Opieka indywidualna (+20 zł/doba)</span></label>
+               <label class="rez-check"><input type="checkbox" data-bind="two"><span>Przyjeżdża też drugi pies z domu</span></label>
+               <div class="rez-twomode" data-show="two" hidden>
+                  <label class="rez-check"><input type="radio" name="rez-twomode" value="sep" data-bind="twoMode" checked><span>Osobne boksy: −10% od całości</span></label>
+                  <label class="rez-check"><input type="radio" name="rez-twomode" value="one" data-bind="twoMode"><span>Jeden boks: −50% za drugiego psa</span></label>
+               </div>
+            </div>
+            <p class="rez-small">Cena orientacyjna według cennika. Ostateczną kwotę potwierdzimy razem z rezerwacją.</p>
+         </aside>
+         </div>
+         <div class="rez-consents" role="group" aria-label="Zgody i ochrona danych">
+            <label class="rez-check"><input type="checkbox" data-bind="consent" required><span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez Psotel Gracja w celu rozpatrzenia zgłoszenia i kontaktu w sprawie pobytu. <span class="rez-req" aria-hidden="true">*</span></span></label>
+            <div class="rez-policy-row">
+               <label class="rez-check"><input type="checkbox" data-bind="policyOk" required><span>Znam zasady ochrony danych (RODO) i politykę prywatności. <span class="rez-req" aria-hidden="true">*</span></span></label>
+               <button type="button" class="rez-textlink" data-policy>Przeczytaj politykę</button>
+            </div>
+            <p class="rez-small">Administratorem danych jest PSOTEL GRACJA Małgorzata Staniszek, NIP 1180813951. Podanie danych jest dobrowolne, ale bez telefonu nie odpowiemy na zgłoszenie. Zgodę możesz wycofać w każdej chwili, pisząc na psotelgracja@gmail.com.</p>
+         </div>
+         <div class="rez-foot">
+            <p class="rez-msg" aria-live="polite"></p>
+            <button type="submit" class="rez-cta" disabled>Zgłoś pobyt</button>
+         </div>
+      </form>
+
+      <section data-view="sent" class="rez-done" hidden>
+         <span class="rez-badge" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="currentColor" stroke-width="3"/><path d="M17 10v8l5 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+         <h2 class="rez-title" tabindex="-1">Dziękujemy! Sprawdzamy wolne miejsce</h2>
+         <p class="rez-lead">Zgłoszenie dla psiaka <span data-out="name"></span> jest u nas. W ciągu 24 godzin damy znać na numer <span data-out="phone"></span>, czy pobyt został zatwierdzony.</p>
+         <dl class="rez-summary">
+            <dt>Pies</dt><dd data-out="dog"></dd>
+            <dt>Przyjazd</dt><dd data-out="arrive"></dd>
+            <dt>Odjazd</dt><dd data-out="leave"></dd>
+            <dt>Nocleg</dt><dd data-out="acc"></dd>
+            <dt>Orientacyjny koszt</dt><dd><span data-out="total"></span> za <span data-out="doby"></span></dd>
+         </dl>
+         <button type="button" class="rez-cta" data-close>Zamknij</button>
+      </section>
+
+      <form data-view="first" novalidate hidden>
+      <div class="rez-head">
+         <button type="button" class="rez-back" data-go="choose">← Zmień</button>
+         <div>
+            <p class="rez-eyebrow">Pierwszy pobyt w Psotelu</p>
+            <h2 class="rez-title" tabindex="-1">Opowiedz nam o sobie i psiaku</h2>
+         </div>
+      </div>
+
+         <div class="rez-cols">
+         <div class="rez-col">
+            <h3 class="rez-sub">Psiak</h3>
+            <div class="rez-field">
+               <label for="rez-name2">Imię psiaka <span class="rez-req" aria-hidden="true">*</span></label>
+               <input class="rez-input" id="rez-name2" type="text" data-bind="name" autocomplete="off" maxlength="60" placeholder="np. Figaro" required>
+            </div>
+            <fieldset class="rez-field">
+               <legend>Wielkość psa <span class="rez-req" aria-hidden="true">*</span></legend>
+               <div class="rez-sizes">
+                  <label><input type="radio" name="rez-size-2" value="maly" data-bind="size"><span><b>Mały</b><small>york, chihuahua, toy</small></span></label>
+                  <label><input type="radio" name="rez-size-2" value="sredni" data-bind="size"><span><b>Średni</b><small>beagle, buldog francuski</small></span></label>
+                  <label><input type="radio" name="rez-size-2" value="duzy" data-bind="size"><span><b>Duży</b><small>labrador, dog niemiecki</small></span></label>
+               </div>
+            </fieldset>
+            <div class="rez-field">
+               <label for="rez-desc">Opis psiaka <span class="rez-req" aria-hidden="true">*</span></label>
+               <textarea class="rez-input" id="rez-desc" rows="6" maxlength="3000" data-bind="desc" required placeholder="Rasa i wiek, charakter, stosunek do innych psów, choroby, leki, alergie"></textarea>
+            </div>
+         </div>
+         <div class="rez-col">
+            <h3 class="rez-sub">Właściciel</h3>
+            <div class="rez-field">
+               <label for="rez-owner2">Imię i nazwisko <span class="rez-req" aria-hidden="true">*</span></label>
+               <input class="rez-input" id="rez-owner2" type="text" data-bind="owner" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="rez-field">
+               <label for="rez-phone2">Telefon <span class="rez-req" aria-hidden="true">*</span></label>
+               <input class="rez-input" id="rez-phone2" type="tel" data-bind="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 100 200" required>
+            </div>
+            <fieldset class="rez-field">
+               <legend>Jak potwierdzić wizytę?</legend>
+               <div class="rez-slots rez-slots--two"><label><input type="radio" name="rez-via" value="tel" data-bind="via" checked><span>Telefonicznie</span></label><label><input type="radio" name="rez-via" value="mail" data-bind="via"><span>Mailowo</span></label></div>
+            </fieldset>
+            <div class="rez-field">
+               <label for="rez-mail2">E-mail <span class="rez-opt" data-out="mailhint">(opcjonalnie)</span></label>
+               <input class="rez-input" id="rez-mail2" type="email" data-bind="mail" autocomplete="email" maxlength="120">
+            </div>
+         </div>
+         </div>
+         <div class="rez-foot">
+            <p class="rez-msg" aria-live="polite"></p>
+            <button type="submit" class="rez-cta" disabled>Dalej</button>
+         </div>
+      </form>
+
+      <form data-view="visit" novalidate hidden>
+      <div class="rez-head">
+         <button type="button" class="rez-back" data-go="first">← Wstecz</button>
+         <div>
+            <p class="rez-eyebrow">Pierwszy pobyt · <span data-out="name"></span></p>
+            <h2 class="rez-title" tabindex="-1">Umów wizytę zapoznawczą</h2>
+         </div>
+      </div>
+
+         <div class="rez-cols rez-cols--cal-left">
+         <div class="rez-col">
+            <p class="rez-label">Dzień wizyty <span class="rez-req" aria-hidden="true">*</span></p>
+            <div class="rez-cal" data-cal="visit">
+               <div class="rez-cal-nav">
+                  <button type="button" data-month="-1" aria-label="Poprzedni miesiąc">‹</button>
+                  <span class="rez-cal-label" aria-live="polite"></span>
+                  <button type="button" data-month="1" aria-label="Następny miesiąc">›</button>
+               </div>
+               <div class="rez-cal-week" aria-hidden="true"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span></div>
+               <div class="rez-cal-days"></div>
+            </div>
+         </div>
+         <div class="rez-col">
+            <p class="rez-text">Przyjedźcie razem. Pokażemy Wam hotel i poznamy psiaka, zanim zostanie u nas na dłużej.</p>
+            <fieldset class="rez-field">
+               <legend>Rano</legend>
+               <div class="rez-slots"><label><input type="radio" name="rez-vtime" value="8:30" data-bind="vtime"><span>8:30</span></label><label><input type="radio" name="rez-vtime" value="9:00" data-bind="vtime"><span>9:00</span></label><label><input type="radio" name="rez-vtime" value="9:30" data-bind="vtime"><span>9:30</span></label><label><input type="radio" name="rez-vtime" value="10:00" data-bind="vtime"><span>10:00</span></label></div>
+            </fieldset>
+            <fieldset class="rez-field">
+               <legend>Po południu</legend>
+               <div class="rez-slots"><label><input type="radio" name="rez-vtime" value="14:00" data-bind="vtime"><span>14:00</span></label><label><input type="radio" name="rez-vtime" value="14:30" data-bind="vtime"><span>14:30</span></label><label><input type="radio" name="rez-vtime" value="15:00" data-bind="vtime"><span>15:00</span></label><label><input type="radio" name="rez-vtime" value="15:30" data-bind="vtime"><span>15:30</span></label><label><input type="radio" name="rez-vtime" value="16:00" data-bind="vtime"><span>16:00</span></label></div>
+            </fieldset>
+            <fieldset class="rez-field">
+               <legend>Wieczorem</legend>
+               <div class="rez-slots"><label><input type="radio" name="rez-vtime" value="19:00" data-bind="vtime"><span>19:00</span></label><label><input type="radio" name="rez-vtime" value="19:30" data-bind="vtime"><span>19:30</span></label><label><input type="radio" name="rez-vtime" value="20:00" data-bind="vtime"><span>20:00</span></label><label><input type="radio" name="rez-vtime" value="20:30" data-bind="vtime"><span>20:30</span></label></div>
+            </fieldset>
+            <p class="rez-picked" data-out="visit" aria-live="polite"></p>
+         </div>
+         </div>
+         <div class="rez-consents" role="group" aria-label="Zgody i ochrona danych">
+            <label class="rez-check"><input type="checkbox" data-bind="consent" required><span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez Psotel Gracja w celu umówienia wizyty zapoznawczej i kontaktu w jej sprawie. <span class="rez-req" aria-hidden="true">*</span></span></label>
+            <div class="rez-policy-row">
+               <label class="rez-check"><input type="checkbox" data-bind="policyOk" required><span>Znam zasady ochrony danych (RODO) i politykę prywatności. <span class="rez-req" aria-hidden="true">*</span></span></label>
+               <button type="button" class="rez-textlink" data-policy>Przeczytaj politykę</button>
+            </div>
+            <p class="rez-small">Administratorem danych jest PSOTEL GRACJA Małgorzata Staniszek, NIP 1180813951. Podanie danych jest dobrowolne, ale bez telefonu nie odpowiemy na zgłoszenie. Zgodę możesz wycofać w każdej chwili, pisząc na psotelgracja@gmail.com.</p>
+         </div>
+         <div class="rez-foot">
+            <p class="rez-msg" aria-live="polite"></p>
+            <button type="submit" class="rez-cta" disabled>Zgłoś wizytę</button>
+         </div>
+      </form>
+
+      <section data-view="visitsent" class="rez-done" hidden>
+         <span class="rez-badge" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="currentColor" stroke-width="3"/><path d="M17 10v8l5 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+         <h2 class="rez-title" tabindex="-1">Dziękujemy! Sprawdzamy ten termin</h2>
+         <p class="rez-lead">Sprawdzimy, czy mamy wtedy wolny termin, i potwierdzimy wizytę wstępną psiaka <span data-out="via"></span>. Poczekaj na potwierdzenie, zanim przyjedziecie.</p>
+         <dl class="rez-summary">
+            <dt>Pies</dt><dd data-out="dog"></dd>
+            <dt>Właściciel</dt><dd data-out="owner"></dd>
+            <dt>Proponowana wizyta</dt><dd data-out="visitwhen"></dd>
+            <dt>Miejsce</dt><dd>Psotel Gracja, Żabieniec</dd>
+         </dl>
+         <button type="button" class="rez-cta" data-close>Zamknij</button>
+      </section>
+
+      <section data-view="policy" hidden>
+         <div class="rez-head">
+            <button type="button" class="rez-back" data-policy-back>← Wróć do zgłoszenia</button>
+            <h2 class="rez-title" tabindex="-1">Polityka prywatności i RODO</h2>
+         </div>
+         <div class="rez-policy" tabindex="0" role="region" aria-label="Treść polityki prywatności"></div>
+         <div class="rez-foot rez-foot--end"><button type="button" class="rez-cta" data-policy-ok>Potwierdzam i wracam</button></div>
+      </section>
+   </div>
+</dialog>
+
+<form name="zgloszenie-pobytu" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+   <input type="hidden" name="subject" data-remove-prefix value="Zgłoszenie pobytu ze strony">
+   <input name="bot-field">
+   <input name="imie_psa">
+   <input name="wielkosc">
+   <input name="przyjazd">
+   <input name="odjazd">
+   <input name="liczba_dob">
+   <input name="orientacyjny_koszt">
+   <textarea name="rozpiska_kosztu"></textarea>
+   <input name="telefon">
+   <input name="imie_nazwisko">
+   <input name="email" type="email">
+   <textarea name="uwagi"></textarea>
+   <input name="zgoda_rodo">
+</form>
+<form name="wizyta-zapoznawcza" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+   <input type="hidden" name="subject" data-remove-prefix value="Wizyta zapoznawcza ze strony">
+   <input name="bot-field">
+   <input name="imie_psa">
+   <input name="wielkosc">
+   <textarea name="opis_psa"></textarea>
+   <input name="imie_nazwisko">
+   <input name="telefon">
+   <input name="email" type="email">
+   <input name="potwierdzenie">
+   <input name="termin_wizyty">
+   <input name="zgoda_rodo">
+</form>
