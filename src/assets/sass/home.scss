@@ -84,7 +84,7 @@ html, body { overflow-x: clip; }
         svg { display: block; }
     }
     .hm-nav-kontakt { display: flex; flex: 1; flex-direction: column; align-items: center; width: 100%; max-width: 420px; font-size: 16px; font-weight: 600; }
-    .hm-nav-tel { display: flex; align-items: center; min-height: 56px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+    .hm-nav-tel { display: flex; align-items: center; min-height: 48px; font-size: 28px; font-weight: 700; white-space: nowrap; }
     .hm-nav-mail { display: flex; align-items: center; min-height: 44px; }
     .contact-nav-social { display: flex; a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; } svg { margin: 0; } }
     .contact-nav-adress { width: 100%; margin-top: auto; padding-top: 18px; text-align: left; }
