@@ -9,7 +9,7 @@
             <li><a href="/cennik/"{% if page.url == '/cennik/' %} aria-current="page"{% endif %}>Cennik</a></li>
             <li><a href="/galeria/"{% if page.url == '/galeria/' %} aria-current="page"{% endif %}>Galeria</a></li>
             <li><a href="https://www.studio-gracja.pl/" target="_blank" rel="noopener">Groomer</a></li>
-            <li><a href="/ciekawostki/"{% if page.url == '/ciekawostki/' %} aria-current="page"{% endif %}>Ciekawostki</a></li>
+            <li><a href="/ciekawostki/"{% if page.url == '/ciekawostki/' or postThumb %} aria-current="page"{% endif %}>Ciekawostki</a></li>
             <li><a href="/kontakt/"{% if page.url == '/kontakt/' %} aria-current="page"{% endif %}>Kontakt</a></li>
          </ul>
          <div class="hm-nav-kontakt">
