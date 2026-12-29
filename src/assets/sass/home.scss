@@ -13,7 +13,7 @@ html { scroll-padding-top: 116px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html, body { overflow-x: clip; }
 
-.hm-header, .hm-hero, .hm-godziny, .hm-sec, .hm-opinie, .hm-footer {
+.hm-header, .hm-hero, .ph-hero, .hm-godziny, .hm-sec, .hm-opinie, .hm-footer {
     font-size: 18px; font-weight: 500; line-height: 1.6; color: $granat;
     *, *::before, *::after { box-sizing: border-box; }
     p, li { margin: 0; font-size: inherit; line-height: inherit; }
@@ -504,3 +504,41 @@ html, body { overflow-x: clip; }
     }
 }
 @media (max-width: 370px) { .cn-tabela { th, td { padding: 14px 4px; font-size: 15px; } } .cn-karta { padding: 26px 18px; } .cn-taxi .hm-btn { width: 100%; padding: 0 10px; font-size: 17px; } }
+
+// Hero podstron
+.ph-hero {
+    background: $jasny;
+    h1 { margin-top: 14px; font-size: 64px; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+    .ph-h1-m { font-size: 54px; }
+    p { max-width: 500px; margin-top: 18px; font-size: 20px; text-wrap: pretty; }
+    .hm-btn { margin-top: 28px; }
+    + section:not([class*="py-"]):not([class*="pt-"]) { padding-top: 72px; }
+    + .section.blog, + .section.post { background: #fff; }
+}
+.ph-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 40px; align-items: center; min-height: 340px; }
+.ph-tekst { padding: 28px 0 44px; }
+.ph-okruszki {
+    display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 16px; font-weight: 600; color: #3D5A70;
+    [aria-current] { color: $granat; }
+    a:hover { text-decoration: underline; }
+}
+.ph-psy { display: block; align-self: end; justify-self: center; width: auto; max-width: 100%; height: auto; max-height: 312px; }
+.ph-hero--tekst { .ph-in { grid-template-columns: minmax(0, 1fr); min-height: 240px; } p { max-width: 620px; } }
+.ph-hero--wpis { .ph-in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); } h1 { font-size: clamp(34px, 3.5vw, 50px); line-height: 1.14; } }
+.ph-foto { display: block; width: 100%; height: 280px; object-fit: cover; border-radius: 40px; }
+@media (max-width: 1120px) {
+    .ph-hero h1, .ph-hero .ph-h1-m { font-size: 50px; }
+    .ph-hero--wpis h1 { font-size: 38px; }
+    .ph-in, .ph-hero--wpis .ph-in { grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); }
+    .ph-hero--tekst .ph-in { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+    .ph-hero h1, .ph-hero .ph-h1-m { font-size: 42px; }
+    .ph-hero--wpis h1 { font-size: 34px; }
+    .ph-in, .ph-hero--wpis .ph-in, .ph-hero--tekst .ph-in { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; }
+    .ph-tekst { padding: 28px 0 0; }
+    .ph-hero--tekst .ph-tekst { padding-bottom: 44px; }
+    .ph-psy { width: 340px; max-height: none; }
+    .ph-foto { height: 220px; margin-bottom: 36px; }
+}
+@media (max-width: 540px) { .ph-hero .hm-btn { width: 100%; } }

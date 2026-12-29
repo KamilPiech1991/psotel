@@ -1,17 +1,9 @@
-<section class="hero-page pt-large pb-small">
-  <div class="container">
-    <div class="row gx-5 align-items-center">
-      <div class="col-md-7">
-        <h1 class="color-accent-1">
-          {{ title }}
-        </h1>
-        {% include 'breadcrumbs.njk' %}
-      </div>
-      <div class="offset-md-1 col-md-4">
-        <div class="post-thumb-wrap pt-small">
-            <img src="{{ postThumb | url }}" alt="" class="post-image"/>
-        </div>
-      </div>
+<section class="ph-hero ph-hero--wpis">
+  <div class="hm-wrap ph-in">
+    <div class="ph-tekst">
+      {% include 'okruszki.njk' %}
+      <h1>{{ title }}</h1>
     </div>
+    <img class="ph-foto" src="{{ postThumb | url }}" alt="" width="440" height="280" fetchpriority="high">
   </div>
 </section>
